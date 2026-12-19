@@ -19,17 +19,18 @@ public:
             fast=fast->next->next;
         }
         ListNode* prev=nullptr;
-        while(slow!=nullptr){
-            ListNode* next=slow->next;
-            slow->next=prev;
-            prev=slow;
-            slow=next;
+        ListNode* curr=slow;
+        while(curr!=nullptr){
+            ListNode* next=curr->next;
+            curr->next=prev;
+            prev=curr;
+            curr=next;
         }
-
-        while(prev!=nullptr){
-            if(head->val!=prev->val) return false;
+        ListNode* tail=prev;
+        while(tail!=nullptr){
+            if(head->val!=tail->val) return false;
             head=head->next;
-            prev=prev->next;
+            tail=tail->next;
         }
         return true;
     }
